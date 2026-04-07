@@ -13,6 +13,7 @@ import ReactDOM from "react-dom/client";
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import Users2 from "./components/Users/Users2.jsx";
+import UserDetails from "./components/UserDetails/UserDetails.jsx";
 
 const userPromise = fetch("https://jsonplaceholder.typicode.com/users").then(
   (res) => res.json(),
@@ -39,10 +40,19 @@ const router = createBrowserRouter([
       },
       {
         path: "/users2",
-        // loader: () => fetch("https://jsonplaceholder.typicode.com/users"),
         element: (
           <Suspense fallback={<h4>loading...</h4>}>
             <Users2 userPromise={userPromise}></Users2>
+          </Suspense>
+        ),
+      },
+      {
+        path: "/users/:userId",
+        loader: ({ params }) =>
+          fetch(`https://jsonplaceholder.typicode.com/users/${params.userId}`),
+        element: (
+          <Suspense fallback={<h4>loading...</h4>}>
+            <UserDetails></UserDetails>
           </Suspense>
         ),
       },
